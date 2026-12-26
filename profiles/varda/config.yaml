@@ -1,0 +1,38 @@
+model:
+  default: "unsloth/Qwen3.5-9B-GGUF"
+  provider: custom
+  base_url: {{LLM_BASE_URL}}
+  api_key: ${UNSLOTH_API_KEY}
+  api_mode: chat_completions
+fallback_providers: []
+plugins:
+  enabled:
+    - valar-tools
+  disabled: []
+platform_toolsets:
+  cli:
+    - valar
+  cron:
+    - valar
+agent:
+  disabled_toolsets:
+    - browser
+    - web
+    - search
+    - x_search
+    - image_gen
+    - video_gen
+    - video
+    - vision
+    - tts
+    - code_execution
+    - terminal
+    - file
+    - computer_use
+    - skills
+    - connections
+    - catalog
+    - cronjob
+    - project
+    - desktop_ui
+_config_version: 54
