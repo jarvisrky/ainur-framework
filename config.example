@@ -1,0 +1,13 @@
+# Ainur Framework: site-specific values. Copy to config.local (gitignored) and fill in.
+# Format: KEY=value, one per line; no quotes, no spaces around '='. This file is parsed, never sourced.
+# scripts/sync-profiles.sh replaces {{KEY}} placeholders in profiles/*/ with these values on apply.
+# No secrets here: API keys and the Proxmox token secret live in each profile's .env and in the
+# private instance directory (see README).
+
+# OpenAI-compatible endpoint of the local LLM server the Valar profiles use.
+LLM_BASE_URL=http://<llm-host>:<port>/v1
+
+# Proxmox VE API (read-only token; the secret is NOT stored here).
+PROXMOX_URL=https://<proxmox-host>:8006
+PROXMOX_NODE=<node-name>
+PROXMOX_TOKEN_ID=<user>@pve!<token-name>
