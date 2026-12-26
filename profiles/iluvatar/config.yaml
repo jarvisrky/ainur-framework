@@ -1,0 +1,52 @@
+model:
+  default: "unsloth/Qwen3.5-9B-GGUF"
+  provider: custom
+  base_url: {{LLM_BASE_URL}}
+  api_key: ${UNSLOTH_API_KEY}
+  api_mode: chat_completions
+fallback_providers: []
+plugins:
+  enabled:
+    - advanced-delegation
+    - valar-tools
+  disabled: []
+platform_toolsets:
+  cli: [delegation, valar]
+  cron: [delegation, valar]
+agent:
+  disabled_toolsets:
+    - browser
+    - web
+    - search
+    - x_search
+    - image_gen
+    - video_gen
+    - video
+    - vision
+    - tts
+    - code_execution
+    - terminal
+    - file
+    - computer_use
+    - skills
+    - connections
+    - catalog
+    - cronjob
+    - project
+    - desktop_ui
+delegation:
+  backend: profile_routes
+  backends:
+    profile_routes:
+      profiles:
+        - name: manwe
+          description: Proxmox inventory and health monitoring.
+        - name: varda
+          description: System health checks and diagnostics.
+        - name: aule
+          description: Automation drafts and task orchestration.
+      default: manwe
+  max_concurrent_children: 1
+  max_spawn_depth: 1
+  child_timeout_seconds: 600
+_config_version: 54
