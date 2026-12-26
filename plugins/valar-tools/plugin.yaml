@@ -1,0 +1,13 @@
+name: valar-tools
+label: Valar read-only Proxmox tools
+kind: standalone
+version: 0.1.0
+author: ainur-framework
+description: >
+  Two fixed, argument-free tools (toolset "valar") that run the read-only
+  Proxmox helper scripts in ~/valar-instance/scripts. Lets Valar workers
+  read inventory/health without terminal or file tools. The token never
+  reaches the model.
+requires_hermes: ">=0.23.0"
+provides_tools: [valar_inventory, valar_health]
+provides_hooks: [transform_tool_result, post_tool_call, transform_llm_output]
