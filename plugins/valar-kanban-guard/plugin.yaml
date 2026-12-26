@@ -1,0 +1,14 @@
+name: valar-kanban-guard
+label: Valar Kanban retry cap
+kind: standalone
+version: 0.1.0
+author: ainur-framework
+description: >
+  Caps Kanban outage retries for Valar tasks. Hermes requeues a task forever while its
+  model endpoint is unreachable (rate_limited exits, 5-minute cooldown). After 12
+  consecutive rate-limited runs (about an hour) this blocks the task (kind needs_input),
+  comments why, and records an alert. Kanban notify subscriptions on the task fire on
+  the block. Enable in the profile that runs the Kanban dispatcher (the main profile).
+requires_hermes: ">=0.23.0"
+provides_tools: []
+provides_hooks: [on_kanban_worker_exited]
