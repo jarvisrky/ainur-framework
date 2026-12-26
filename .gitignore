@@ -1,0 +1,41 @@
+# Secrets and site values: never commit
+.env
+.env.*
+*.env
+!config.example
+config.local
+*.pem
+*.key
+*.crt
+*.p12
+*.api.key
+proxmox-token-secret.txt
+auth.json
+
+# Runtime data (Hermes, Kanban, Valar alerts)
+logs/
+*.log
+alerts.log
+kanban/
+kanban.db
+*.db
+*.db-shm
+*.db-wal
+*.lock
+state.db*
+runtime/
+sessions/
+cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
